@@ -60,7 +60,14 @@ public class AIController : MonoBehaviour
     }
 
     public bool CanSeePlayer()
-    {
+    {   
+
+        if (PlayerStealth.IsInvisible)
+        {
+            lastSeenTime = -999f;
+            return false;
+        }
+
         if (Player == null)
         {
             return false;
@@ -176,4 +183,6 @@ public class AIController : MonoBehaviour
             transform.position + rightBoundary * viewDistance
         );
     }
+
+    
 }
