@@ -1,21 +1,23 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
+public enum ObjectiveStage { FindKey, FindClues, FindKeycard, UseElevator, Done }
 
 public class ObjectiveManager : MonoBehaviour
 {
     public static ObjectiveManager Instance { get; private set; }
 
-    [SerializeField] private int applesRequired = 3;
-    [SerializeField] private float completeDelay = 2f;   // how long the checked objective stays up
-
+    [Header("Objective settings")]
+    [SerializeField] private int cluesRequired = 2;
     [SerializeField] private string nextSceneName = "SecondLevelScene";
     [SerializeField] private float escapeDelay = 2f;
 
-    private int applesCollected;
-
-    public bool ApplesDone => applesCollected >= applesRequired;
+    public ObjectiveStage Stage { get; private set; } = ObjectiveStage.FindKey;
     public bool Escaped { get; private set; }
+
+    private readonly HashSet<string> cluesFound = new HashSet<string>();
 
     private void Awake()
     {
@@ -34,52 +36,52 @@ public class ObjectiveManager : MonoBehaviour
 
     private void Start()
     {
-        HUDManager.Instance?.SetObjective(ApplesText());
+        UpdateHud();
     }
 
-    // Called by Inventory whenever an item is successfully picked up
+    // Called by Inventory when an item is picked up
     public void OnItemCollected(ItemType type, int amount)
     {
-        if (type != ItemType.Apple || ApplesDone) return;
-
-        applesCollected = Mathf.Min(applesCollected + amount, applesRequired);
-
-        if (ApplesDone)
-            StartCoroutine(ApplesCompleteRoutine());
-        else
-            HUDManager.Instance?.SetObjective(ApplesText());
+        if (type == ItemType.Key && Stage == ObjectiveStage.FindKey)
+        {
+            SetStage(ObjectiveStage.FindClues, "You found the key.");
+        }
+        else if (type == ItemType.Keycard && Stage < ObjectiveStage.UseElevator)
+        {
+            SetStage(ObjectiveStage.UseElevator, "You found the employee keycard.");
+        }
     }
 
-    private IEnumerator ApplesCompleteRoutine()
+    // Called by Clue
+    public void OnClueFound(string clueId)
     {
-        // Show the finished objective with a check, then move on
-        HUDManager.Instance?.SetObjective($"<color=#4CFF4C>[x] {ApplesText()}</color>");
-        yield return new WaitForSeconds(completeDelay);
-        HUDManager.Instance?.SetObjective("Escape through the elevator");
+        if (!cluesFound.Add(clueId)) return;   // already read this one
+
+        if (Stage == ObjectiveStage.FindClues && cluesFound.Count >= cluesRequired)
+            SetStage(ObjectiveStage.FindKeycard, "You know where to look for the keycard.");
+        else
+            UpdateHud();
     }
 
     // Called by the elevator trigger
-    public void TryEscape()
+    public void TryEscape(Inventory inventory)
     {
         if (Escaped) return;
 
-        if (!ApplesDone)
+        if (inventory == null || inventory.GetCount(ItemType.Keycard) <= 0)
         {
-            HUDManager.Instance?.ShowTip($"Find all {applesRequired} apples first.");
+            HUDManager.Instance?.ShowTip("The employee elevator needs a keycard.");
             return;
         }
 
         Escaped = true;
-        HUDManager.Instance?.SetObjective("<color=#4CFF4C>[x] Escape through the elevator</color>");
-        HUDManager.Instance?.ShowTip("You escaped!");
-        Debug.Log("Player escaped - level complete!");
-        Escaped = true;
-        HUDManager.Instance?.SetObjective("<color=#4CFF4C>[x] Escape through the elevator</color>");
-        HUDManager.Instance?.ShowTip("You escaped!");
-        StartCoroutine(LoadNextLevel());   // <- replaces Debug.Log + TODO
+        Stage = ObjectiveStage.Done;
+        HUDManager.Instance?.SetObjective("<color=#4CFF4C>[x] Descend to the next floor</color>");
+        HUDManager.Instance?.ShowTip("The elevator doors open...");
+        StartCoroutine(LoadNextLevel());
     }
 
-        private IEnumerator LoadNextLevel()
+    private IEnumerator LoadNextLevel()
     {
         yield return new WaitForSeconds(escapeDelay);
         Time.timeScale = 1f;
@@ -87,5 +89,34 @@ public class ObjectiveManager : MonoBehaviour
         SceneManager.LoadScene(nextSceneName);
     }
 
-    private string ApplesText() => $"Find apples: {applesCollected}/{applesRequired}";
+    private void SetStage(ObjectiveStage stage, string tip)
+    {
+        Stage = stage;
+        HUDManager.Instance?.ShowTip(tip);
+        UpdateHud();
+    }
+
+    private void UpdateHud()
+    {
+        string text;
+        switch (Stage)
+        {
+            case ObjectiveStage.FindKey:
+                text = "Find the key to the Employees Only section";
+                break;
+            case ObjectiveStage.FindClues:
+                text = $"Search Employees Only for clues ({cluesFound.Count}/{cluesRequired})";
+                break;
+            case ObjectiveStage.FindKeycard:
+                text = "Find the employee keycard";
+                break;
+            case ObjectiveStage.UseElevator:
+                text = "Use the keycard on the employee elevator";
+                break;
+            default:
+                text = "";
+                break;
+        }
+        HUDManager.Instance?.SetObjective(text);
+    }
 }

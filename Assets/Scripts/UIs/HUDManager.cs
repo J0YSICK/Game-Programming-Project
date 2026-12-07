@@ -10,6 +10,7 @@ public enum ItemType
     Apple = 1,
     OxygenTank = 2,
     Keycard = 3,
+    Key = 4,
 }
 
 public enum DetectionState{ Hidden, Suspicious, Spotted }
