@@ -21,7 +21,13 @@ public class AttackState : IState
     }
 
     public void Execute()
-    {
+    {   
+
+        if (PlayerStealth.IsInvisible)
+        {
+            aiController.StateMachine.TransitionToState(StateType.Patrol);
+            return;
+        }
         // If player moves out of attack range, go back to chase
         if (Vector3.Distance(
             aiController.transform.position,

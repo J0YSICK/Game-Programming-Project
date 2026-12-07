@@ -13,13 +13,34 @@ public class Item : MonoBehaviour
     public string PromptText => $"[E] Pick up {displayName}";
 
     public void Pickup(Inventory inventory)
+{
+    if (itemType == ItemType.Flashlight)
     {
-        if (inventory.AddItem(itemType, amount))
+        // Flashlight pickups recharge the torch instead of going into the inventory
+        TorchLight torch = inventory.GetComponentInChildren<TorchLight>(true);
+        if (torch == null)
         {
-            if (pickupSound != null)
-                AudioSource.PlayClipAtPoint(pickupSound, transform.position, pickupVolume);
-
-            Destroy(gameObject);
+            Debug.LogWarning("No TorchLight found under the player!");
+            return;
         }
+
+        torch.RechargeFull();
+        HUDManager.Instance?.ShowTip("Flashlight battery recharged.");
+        PlaySoundAndDestroy();
+        return;
+    }
+
+    if (inventory.AddItem(itemType, amount))
+    {
+        PlaySoundAndDestroy();
+    }
+}
+
+    private void PlaySoundAndDestroy()
+    {
+        if (pickupSound != null)
+            AudioSource.PlayClipAtPoint(pickupSound, transform.position, pickupVolume);
+
+        Destroy(gameObject);
     }
 }

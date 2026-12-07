@@ -4,7 +4,9 @@ public class ElevatorExit : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponentInParent<FpsMovement>() == null) return;
-        ObjectiveManager.Instance?.TryEscape();
+        Inventory inventory = other.GetComponentInParent<Inventory>();
+        if (inventory == null) return;
+
+        ObjectiveManager.Instance?.TryEscape(inventory);
     }
 }

@@ -10,6 +10,7 @@ public class PlayerInteractor : MonoBehaviour
     private Inventory inventory;
     private Item currentItem;
     private Door currentDoor;
+    private Clue currentClue;
 
     private void Awake()
     {
@@ -31,6 +32,7 @@ public class PlayerInteractor : MonoBehaviour
     {
         currentItem = null;
         currentDoor = null;
+        currentClue = null;
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactRange, interactMask,
@@ -39,12 +41,15 @@ public class PlayerInteractor : MonoBehaviour
             currentItem = hit.collider.GetComponentInParent<Item>();
             if (currentItem == null)
                 currentDoor = hit.collider.GetComponentInParent<Door>();
+            if (currentItem == null && currentDoor == null)
+                currentClue = hit.collider.GetComponentInParent<Clue>();
         }
 
         // ShowPrompt/HidePrompt already skip redundant updates,
         // so this also refreshes "Open"/"Close" text when the door state changes.
         if (currentItem != null)      HUDManager.Instance?.ShowPrompt(currentItem.PromptText);
         else if (currentDoor != null) HUDManager.Instance?.ShowPrompt(currentDoor.PromptText);
+        else if (currentClue != null) HUDManager.Instance?.ShowPrompt(currentClue.PromptText);
         else                          HUDManager.Instance?.HidePrompt();
     }
 
@@ -60,6 +65,10 @@ public class PlayerInteractor : MonoBehaviour
         else if (currentDoor != null)
         {
             currentDoor.Interact(inventory);
+        }
+        else if (currentClue != null)
+        {
+            currentClue.Interact();
         }
     }
 }

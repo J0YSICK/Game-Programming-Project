@@ -64,4 +64,9 @@ public class TorchLight : MonoBehaviour
         torchLight.enabled = on;
     }
 
+    public void RechargeFull()
+{
+    battery = maxBattery;
+}
+
 }
