@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ObjectiveManager : MonoBehaviour
 {
@@ -7,6 +8,9 @@ public class ObjectiveManager : MonoBehaviour
 
     [SerializeField] private int applesRequired = 3;
     [SerializeField] private float completeDelay = 2f;   // how long the checked objective stays up
+
+    [SerializeField] private string nextSceneName = "SecondLevelScene";
+    [SerializeField] private float escapeDelay = 2f;
 
     private int applesCollected;
 
@@ -69,7 +73,18 @@ public class ObjectiveManager : MonoBehaviour
         HUDManager.Instance?.SetObjective("<color=#4CFF4C>[x] Escape through the elevator</color>");
         HUDManager.Instance?.ShowTip("You escaped!");
         Debug.Log("Player escaped - level complete!");
-        // TODO: load next scene / win screen, e.g. SceneManager.LoadScene("WinScene");
+        Escaped = true;
+        HUDManager.Instance?.SetObjective("<color=#4CFF4C>[x] Escape through the elevator</color>");
+        HUDManager.Instance?.ShowTip("You escaped!");
+        StartCoroutine(LoadNextLevel());   // <- replaces Debug.Log + TODO
+    }
+
+        private IEnumerator LoadNextLevel()
+    {
+        yield return new WaitForSeconds(escapeDelay);
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        SceneManager.LoadScene(nextSceneName);
     }
 
     private string ApplesText() => $"Find apples: {applesCollected}/{applesRequired}";
