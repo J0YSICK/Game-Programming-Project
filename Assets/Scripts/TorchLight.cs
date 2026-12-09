@@ -19,7 +19,8 @@ public class TorchLight : MonoBehaviour
     private float maxBarWidth;
 
     void Start(){
-        maxBarWidth = batteryBar.rectTransform.sizeDelta.x;
+        if (batteryBar != null)
+            maxBarWidth = batteryBar.rectTransform.sizeDelta.x;
     }
 
     private void OnEnable()
@@ -59,7 +60,8 @@ public class TorchLight : MonoBehaviour
             batteryBar.rectTransform.sizeDelta = new Vector2(newWidth, batteryBar.rectTransform.sizeDelta.y);
         }
 
-        batteryText.text = $"Battery: {(int)battery}%";
+        if (batteryText != null)
+            batteryText.text = $"Battery: {(int)battery}%";
 
         torchLight.enabled = on;
     }

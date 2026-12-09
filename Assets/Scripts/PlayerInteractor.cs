@@ -11,6 +11,23 @@ public class PlayerInteractor : MonoBehaviour
     private Item currentItem;
     private Door currentDoor;
     private Clue currentClue;
+    private CodePuzzle currentPuzzle;
+    private CodePuzzle activeTerminal;
+    private NumberTile currentTile;
+
+    private static readonly Key[] NumberRow =
+    {
+        Key.Digit0, Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4,
+        Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9
+    };
+
+    private static readonly Key[] NumberPad =
+    {
+        Key.Numpad0, Key.Numpad1, Key.Numpad2, Key.Numpad3, Key.Numpad4,
+        Key.Numpad5, Key.Numpad6, Key.Numpad7, Key.Numpad8, Key.Numpad9
+    };
+
+    public bool IsEnteringCode => activeTerminal != null;
 
     private void Awake()
     {
@@ -20,19 +37,49 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         LookForTarget();
 
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        if (activeTerminal != null)
+            HandleCodeEntry(keyboard);
+        else if (keyboard.eKey.wasPressedThisFrame)
             TryInteract();
+    }
+
+    private void HandleCodeEntry(Keyboard keyboard)
+    {
+        if (keyboard.backspaceKey.wasPressedThisFrame)
+            activeTerminal.Backspace();
+
+        for (int digit = 0; digit < NumberRow.Length; digit++)
+        {
+            if (keyboard[NumberRow[digit]].wasPressedThisFrame ||
+                keyboard[NumberPad[digit]].wasPressedThisFrame)
+                activeTerminal.EnterDigit(digit);
         }
+
+        if ((keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
+            && activeTerminal.Submit())
+        {
+            activeTerminal = null;
+            HUDManager.Instance?.HidePrompt();
+            return;
+        }
+
+        HUDManager.Instance?.ShowPrompt(activeTerminal.EntryPrompt);
     }
 
     private void LookForTarget()
     {
+
         currentItem = null;
         currentDoor = null;
         currentClue = null;
+        currentPuzzle = null;
+        currentTile = null;
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactRange, interactMask,
@@ -43,19 +90,32 @@ public class PlayerInteractor : MonoBehaviour
                 currentDoor = hit.collider.GetComponentInParent<Door>();
             if (currentItem == null && currentDoor == null)
                 currentClue = hit.collider.GetComponentInParent<Clue>();
+            if (currentItem == null && currentDoor == null && currentClue == null)
+                currentPuzzle = hit.collider.GetComponentInParent<CodePuzzle>();
+            currentTile = hit.collider.GetComponentInParent<NumberTile>();
         }
+
+        if (activeTerminal != currentPuzzle) activeTerminal = null;
+        if (activeTerminal != null) return;
 
         // ShowPrompt/HidePrompt already skip redundant updates,
         // so this also refreshes "Open"/"Close" text when the door state changes.
-        if (currentItem != null)      HUDManager.Instance?.ShowPrompt(currentItem.PromptText);
+        if (currentTile != null) HUDManager.Instance?.ShowPrompt(currentTile.PromptText);
+        else if (currentItem != null) HUDManager.Instance?.ShowPrompt(currentItem.PromptText);
         else if (currentDoor != null) HUDManager.Instance?.ShowPrompt(currentDoor.PromptText);
         else if (currentClue != null) HUDManager.Instance?.ShowPrompt(currentClue.PromptText);
+        else if (currentPuzzle != null)HUDManager.Instance?.ShowPrompt(currentPuzzle.Text);
         else                          HUDManager.Instance?.HidePrompt();
     }
 
     private void TryInteract()
     {
-        if (currentItem != null)
+        if (currentTile != null)
+        {
+            currentTile.Pickup(inventory);
+            HUDManager.Instance?.HidePrompt();
+        }
+        else if (currentItem != null)
         {
             if (inventory == null) { Debug.LogError("Player has no Inventory component!"); return; }
             currentItem.Pickup(inventory);
@@ -69,6 +129,10 @@ public class PlayerInteractor : MonoBehaviour
         else if (currentClue != null)
         {
             currentClue.Interact();
+        }
+        else if (currentPuzzle != null)
+        {
+            if (currentPuzzle.BeginEntry(inventory)) activeTerminal = currentPuzzle;
         }
     }
 }

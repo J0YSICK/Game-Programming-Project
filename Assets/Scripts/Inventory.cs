@@ -7,6 +7,14 @@ public class Inventory : MonoBehaviour
 
     private readonly Dictionary<ItemType, int> counts = new Dictionary<ItemType, int>();
     private int total;
+    private readonly SortedSet<int> numberKeys = new SortedSet<int>();
+    public IReadOnlyCollection<int> NumberKeys => numberKeys;
+
+    public void CollectNumberKey(int digit)
+    {
+        if (numberKeys.Add(digit))
+            HUDManager.Instance?.ShowTip($"Collected number {digit} ({numberKeys.Count}/3)");
+    }
 
     private void Start()
     {

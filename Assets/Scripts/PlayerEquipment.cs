@@ -9,18 +9,21 @@ public class PlayerEquipment : MonoBehaviour
     public ItemType Equipped { get; private set; } = ItemType.Flashlight;
     public event Action<ItemType> EquippedChanged;
 
+    private PlayerInteractor interactor;
     private int slotCount;
     private float lastScrollTime = -1f;
 
     private void Start()
     {
+        interactor = GetComponent<PlayerInteractor>();
         slotCount = Enum.GetNames(typeof(ItemType)).Length;
         Equip(Equipped);
         
     }
 
     private void Update(){
-        ReadNumberKeys();
+        if (interactor == null || !interactor.IsEnteringCode)
+            ReadNumberKeys();
         ReadScrollWheel();
 
     }
