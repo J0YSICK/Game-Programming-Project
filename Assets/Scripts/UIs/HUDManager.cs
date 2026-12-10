@@ -9,8 +9,7 @@ public enum ItemType
     Flashlight = 0,
     Apple = 1,
     OxygenTank = 2,
-    Keycard = 3,
-    Key = 4,
+    Keycard = 3
 }
 
 public enum DetectionState{ Hidden, Suspicious, Spotted }
