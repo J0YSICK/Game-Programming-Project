@@ -2389,7 +2389,7 @@ MonoBehaviour:
   toggleAction: {fileID: -3281216599835021993, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   torchLight: {fileID: 352916331}
   battery: 100
-  batteryDepletionSpeed: 20
+  batteryDepletionSpeed: 0.7
   maxBattery: 100
   batteryText: {fileID: 379672003}
   batteryBar: {fileID: 466255745}
@@ -8221,6 +8221,11 @@ MonoBehaviour:
   walkSpeed: 2.5
   runSpeed: 7
   crouchSpeed: 2.5
+  maxStamina: 5
+  staminaDrainRate: 1
+  staminaRegenRate: 0.75
+  regenDelay: 1
+  minStaminaToSprint: 1.5
   jumpForce: 4
   gravity: -12
   initialFallVelocity: -1.96
@@ -13170,6 +13175,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 609852122}
+    - target: {fileID: 5090535365946477084, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5090535365946477084, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5090535365946477084, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5090535365946477084, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5171389827502691169, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
