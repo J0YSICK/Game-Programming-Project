@@ -7,11 +7,15 @@ public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
+    [Header("Which scene is this?")]
+    [SerializeField] private bool isMainMenu;
+
     [Header("Panels")]
-    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject mainMenuPanel; 
+    [SerializeField] private GameObject pausePanel;   
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject controlsPanel;
-    [SerializeField] private GameObject hudRoot;
+    [SerializeField] private GameObject hudRoot; 
     [SerializeField] private GameObject gameOverPanel;
 
     [Header("Game over")]
@@ -28,20 +32,30 @@ public class UIManager : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(this.gameObject);
+            return;
         }
-        else
-        {
-            Instance = this;
-            pausePanel.SetActive(false);
-            settingsPanel.SetActive(false);
-            controlsPanel.SetActive(false);
-            gameOverPanel.SetActive(false);
-        }
+        Instance = this;
+
+        Show(pausePanel, false);
+        Show(settingsPanel, false);
+        Show(controlsPanel, false);
+        Show(gameOverPanel, false);
+        Show(mainMenuPanel, true);
     }
 
     private void Start()
     {
-        EnterGameplayMode();
+        if (isMainMenu)
+        {
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            EnterGameplayMode();
+        }
     }
 
     private void OnDestroy()
@@ -57,9 +71,15 @@ public class UIManager : MonoBehaviour
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
         if (gameOver) return;
 
-        if (settingsPanel.activeSelf || controlsPanel.activeSelf)
+        bool subMenuOpen = IsOpen(settingsPanel) || IsOpen(controlsPanel);
+
+        if (subMenuOpen)
         {
-            Back();          // Esc inside Settings/Controls goes back to the pause menu
+            Back();
+        }
+        else if (isMainMenu)
+        {
+            return;   
         }
         else if (IsPaused)
         {
@@ -75,61 +95,71 @@ public class UIManager : MonoBehaviour
 
     public void Pause()
     {
-        if (IsPaused || gameOver) return;
+        if (isMainMenu || IsPaused || gameOver) return;
         IsPaused = true;
-        pausePanel.SetActive(true);
+        Show(pausePanel, true);
         EnterMenuMode(true);
     }
 
     public void Resume()
     {
         IsPaused = false;
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(false);
-        controlsPanel.SetActive(false);
+        Show(pausePanel, false);
+        Show(settingsPanel, false);
+        Show(controlsPanel, false);
         EnterGameplayMode();
     }
 
-    // ---------------- Settings / Controls ----------------
+    // ---------------- Settings----------------
 
     public void OpenSettings()
     {
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(true);
+        Show(MenuPanel, false);
+        Show(settingsPanel, true);
     }
 
     public void OpenControls()
     {
-        pausePanel.SetActive(false);
-        controlsPanel.SetActive(true);
+        Show(MenuPanel, false);
+        Show(controlsPanel, true);
     }
 
     public void Back()
     {
-        settingsPanel.SetActive(false);
-        controlsPanel.SetActive(false);
-        pausePanel.SetActive(true);
+        Show(settingsPanel, false);
+        Show(controlsPanel, false);
+        Show(MenuPanel, true);
     }
+
+
+    private GameObject MenuPanel => isMainMenu ? mainMenuPanel : pausePanel;
 
     // ---------------- Game over ----------------
 
     public void ShowGameOver(string message = "You were caught")
     {
-        if (gameOver) return;
+        if (isMainMenu || gameOver) return;
         gameOver = true;
 
         IsPaused = false;
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(false);
-        controlsPanel.SetActive(false);
-        if (hudRoot != null) hudRoot.SetActive(false);
+        Show(pausePanel, false);
+        Show(settingsPanel, false);
+        Show(controlsPanel, false);
+        Show(hudRoot, false);
 
         if (gameOverMessage != null) gameOverMessage.text = message;
-        gameOverPanel.SetActive(true);
+        Show(gameOverPanel, true);
         EnterMenuMode(true);
     }
 
     // ---------------- Helpers ----------------
+
+    private static void Show(GameObject panel, bool visible)
+    {
+        if (panel != null) panel.SetActive(visible);
+    }
+
+    private static bool IsOpen(GameObject panel) => panel != null && panel.activeSelf;
 
     private void EnterMenuMode(bool pauseAudio)
     {
