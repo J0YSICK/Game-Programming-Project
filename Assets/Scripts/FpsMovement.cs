@@ -9,6 +9,13 @@ public class FpsMovement : MonoBehaviour
     [SerializeField] private float runSpeed = 8f;
     [SerializeField] private float crouchSpeed = 5f;
 
+    [Header("Stamina")]
+    [SerializeField] private float maxStamina = 5f;           
+    [SerializeField] private float staminaDrainRate = 1f;    
+    [SerializeField] private float staminaRegenRate = 0.75f;     
+    [SerializeField] private float regenDelay = 1f;           
+    [SerializeField] private float minStaminaToSprint = 1.5f; 
+
     [Header("Jump and Fall")]
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float gravity = -12f;
@@ -37,11 +44,19 @@ public class FpsMovement : MonoBehaviour
     public bool IsCrouching => _isCrouching;
     private float _verticalVelocity;
     private float _targetHeight;
+    private float _stamina;
+    private float _regenTimer;
+    private bool _exhausted;
+    private bool _wantsToRun;
 
     private void Awake(){
         _characterController = GetComponent<CharacterController>();
         _targetHeight = standingHeight;
+        _stamina = maxStamina;
+    }
 
+    private void Start(){
+        HUDManager.Instance?.SetStamina(_stamina, maxStamina);
     }
 
     private void OnEnable(){
@@ -76,7 +91,7 @@ public class FpsMovement : MonoBehaviour
     }
 
     private void Sprint(InputAction.CallbackContext context){
-        _isRunning = context.performed;
+        _wantsToRun = context.performed;
     }
 
     private bool CanStandUp(){
@@ -94,8 +109,10 @@ public class FpsMovement : MonoBehaviour
     }
 
     private void Update(){
+        
         _isGrounded = _characterController.isGrounded;
         HandleGravity();
+        HandleStamina();
         HandleMovement();
         HandleCrouchTransition();
 
@@ -157,5 +174,33 @@ public class FpsMovement : MonoBehaviour
             cameraTargetPosition,
             crouchTransitionSpeed * Time.deltaTime);
         
+    }
+
+    private void HandleStamina(){
+        bool isMoving = _moveInput.sqrMagnitude > 0.01f;
+        _isRunning = _wantsToRun && isMoving && !_isCrouching && !_exhausted;
+
+        if (_isRunning){
+            _stamina -= staminaDrainRate * Time.deltaTime;
+            _regenTimer = regenDelay;
+
+            if (_stamina <= 0f){
+                _stamina = 0f;
+                _exhausted = true;
+                _isRunning = false;
+                HUDManager.Instance?.ShowTipOnce("out_of_breath", "You're out of breath!");
+            }
+        }
+        else {
+            if (_regenTimer > 0f)
+                _regenTimer -= Time.deltaTime;
+            else
+                _stamina = Mathf.Min(maxStamina, _stamina + staminaRegenRate * Time.deltaTime);
+
+            if (_exhausted && _stamina >= minStaminaToSprint)
+                _exhausted = false;
+        }
+
+        HUDManager.Instance?.SetStamina(_stamina, maxStamina);
     }
 }

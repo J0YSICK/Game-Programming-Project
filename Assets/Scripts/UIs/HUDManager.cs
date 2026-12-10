@@ -129,7 +129,10 @@ public class HUDManager : MonoBehaviour
 
     // Meters
     public void SetOxygen(float current, float max)  => oxygenBar.SetValue(current, max);
-    public void SetStamina(float current, float max) => staminaBar.SetValue(current, max);
+    public void SetStamina(float current, float max)
+    {
+        if (staminaBar != null) staminaBar.SetValue(current, max);
+    }
     public void SetBattery(float current, float max) => batteryBar.SetValue(current, max);
 
     // Objective
