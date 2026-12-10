@@ -8048,8 +8048,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7088789423196969760, guid: 38f068d20c4cae84ea6ce0135bff6c3a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2052750001}
   m_SourcePrefab: {fileID: 100100000, guid: 38f068d20c4cae84ea6ce0135bff6c3a, type: 3}
+--- !u!1 &2052750000 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7088789423196969760, guid: 38f068d20c4cae84ea6ce0135bff6c3a, type: 3}
+  m_PrefabInstance: {fileID: 1165607207}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2052750001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052750000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f0567b5dacbc46b92a7c5a4b6b34f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  requiredItem: 3
+  consumeKey: 0
+  lockedMessage: You need the elevator keycard to open this door.
+  openSound: {fileID: 8300000, guid: be135224df13fc44d89dab4807173bfc, type: 3}
+  volume: 1
 --- !u!1001 &1169210941
 PrefabInstance:
   m_ObjectHideFlags: 0
