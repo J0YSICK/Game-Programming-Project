@@ -3960,6 +3960,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8b7cd9c1436424183c0240a1de276c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  isMainMenu: 0
+  mainMenuPanel: {fileID: 0}
   pausePanel: {fileID: 8325105663279359229}
   settingsPanel: {fileID: 3708022717583386728}
   controlsPanel: {fileID: 8487220995519146370}
@@ -7317,6 +7319,54 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8361020465105284696}
+    - target: {fileID: 4909858942417889031, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4909858942417889031, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4909858942417889031, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4909858942417889031, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5735889078969837047, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5735889078969837047, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5735889078969837047, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5735889078969837047, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7796376597198604711, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7796376597198604711, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7796376597198604711, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7796376597198604711, guid: 4c007af9471934666aaceffc7817c5e9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
