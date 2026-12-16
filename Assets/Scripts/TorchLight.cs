@@ -15,13 +15,14 @@ public class TorchLight : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private TMP_Text batteryText;
-    [SerializeField] private Image batteryBar;
-    private float maxBarWidth;
+    [SerializeField] private MeterBar batteryMeter;
+    [SerializeField] private Image batteryBar; // fallback
+    //private float maxBarWidth;
 
-    void Start(){
+    /*void Start(){
         if (batteryBar != null)
             maxBarWidth = batteryBar.rectTransform.sizeDelta.x;
-    }
+    }*/
 
     private void OnEnable()
     {
@@ -53,11 +54,15 @@ public class TorchLight : MonoBehaviour
             on = false;
         }
 
-        if (batteryBar != null){
+        if (batteryMeter != null){
+            batteryMeter.SetValue(battery, maxBattery);
+
+        } else if (batteryBar != null){
+            batteryBar.fillAmount = maxBattery > 0f ? battery / maxBattery : 0f;
             // Shrinks width proportionally from full width down to 0
-            float newWidth = maxBarWidth * (battery / maxBattery);
+            //float newWidth = maxBarWidth * (battery / maxBattery);
             // changes battery bars 'Width' value
-            batteryBar.rectTransform.sizeDelta = new Vector2(newWidth, batteryBar.rectTransform.sizeDelta.y);
+            //batteryBar.rectTransform.sizeDelta = new Vector2(newWidth, batteryBar.rectTransform.sizeDelta.y);
         }
 
         if (batteryText != null)
