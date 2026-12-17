@@ -64,6 +64,7 @@ public class PlayerInteractor : MonoBehaviour
         if ((keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
             && activeTerminal.Submit())
         {
+            ObjectiveManager.Instance?.OnCodeSolved(inventory);
             activeTerminal = null;
             HUDManager.Instance?.HidePrompt();
             return;
@@ -132,6 +133,12 @@ public class PlayerInteractor : MonoBehaviour
         }
         else if (currentPuzzle != null)
         {
+            if (ObjectiveManager.Instance != null &&
+                ObjectiveManager.Instance.Stage == ObjectiveStage.FindNumbers)
+            {
+                HUDManager.Instance?.ShowTip("Find all three hidden numbers first.");
+                return;
+            }
             if (currentPuzzle.BeginEntry(inventory)) activeTerminal = currentPuzzle;
         }
     }

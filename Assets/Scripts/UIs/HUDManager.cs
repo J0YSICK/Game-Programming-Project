@@ -91,6 +91,11 @@ public class HUDManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        ObjectiveManager.Instance?.RefreshHud();
+    }
+
     private void OnDestroy()
     {
         if (Instance == this)
@@ -136,8 +141,21 @@ public class HUDManager : MonoBehaviour
     public void SetBattery(float current, float max) => batteryBar.SetValue(current, max);
 
     // Objective
-    public void SetFloor(int floor) => floorText.text = $"Floor {floor}";
-    public void SetObjective(string objective) => objectiveText.text = objective;
+    public void SetFloor(int floor)
+    {
+        if (floorText != null)
+            floorText.text = $"Floor {floor}";
+        else
+            Debug.LogWarning("HUDManager: Floor Text is not assigned.", this);
+    }
+
+    public void SetObjective(string objective)
+    {
+        if (objectiveText != null)
+            objectiveText.text = objective;
+        else
+            Debug.LogWarning("HUDManager: Objective Text is not assigned.", this);
+    }
 
     // Interaction prompt
     public void ShowPrompt(string prompt)

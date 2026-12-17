@@ -13,7 +13,10 @@ public class Inventory : MonoBehaviour
     public void CollectNumberKey(int digit)
     {
         if (numberKeys.Add(digit))
+        {
             HUDManager.Instance?.ShowTip($"Collected number {digit} ({numberKeys.Count}/3)");
+            ObjectiveManager.Instance?.OnNumberCollected(numberKeys.Count);
+        }
     }
 
     private void Start()
