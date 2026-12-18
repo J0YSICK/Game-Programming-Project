@@ -6959,7 +6959,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fb113c7d19eb244fbd4c9251bddce14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveManager
+  isSecondLevel: 0
   cluesRequired: 2
+  puzzleKeycard: {fileID: 0}
   nextSceneName: SecondLevelScene
   escapeDelay: 2
 --- !u!4 &1328280750
@@ -12521,6 +12523,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 609852122}
+    - target: {fileID: 375846632363890907, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: m_text
+      value: 'Battery: 100%'
+      objectReference: {fileID: 0}
     - target: {fileID: 680890226242254127, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
