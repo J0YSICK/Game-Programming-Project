@@ -83,23 +83,20 @@ public class PlayerEquipment : MonoBehaviour
             return;
         }
 
-        if (inventory.GetCount(ItemType.OxygenTank) <= 0)
-        {
-            HUDManager.Instance?.ShowTip("You have no oxygen tanks.");
-            return;
-        }
-
         if (oxygenSystem == null)
         {
             Debug.LogError("Player has no OxygenSystem component!");
             return;
         }
 
-        if (inventory.UseItem(ItemType.OxygenTank))
+        if (!inventory.UseItem(ItemType.OxygenTank))
         {
-            oxygenSystem.RefillTank();
-            HUDManager.Instance?.ShowTip("Oxygen tank used.");
+            HUDManager.Instance?.ShowTip("You have no oxygen tanks.");
+            return;
         }
+
+        oxygenSystem.RefillTank();
+        HUDManager.Instance?.ShowTip("Oxygen tank used.");
     }
 
 }
