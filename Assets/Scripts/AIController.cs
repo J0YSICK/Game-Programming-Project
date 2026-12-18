@@ -19,6 +19,12 @@ public class AIController : MonoBehaviour
     public LayerMask PlayerLayer;
     public StateType currentState;
 
+    [Header("Movement")]
+    [SerializeField, Min(0.1f)] private float patrolSpeed = 1f;
+    [SerializeField, Min(0.1f)] private float chaseSpeed = 3f;
+    public float PatrolSpeed => patrolSpeed;
+    public float ChaseSpeed => chaseSpeed;
+
     [Header("Attack Settings")]
     public Transform leftHandTransform;
     public Transform rightHandTransform;
@@ -29,6 +35,8 @@ public class AIController : MonoBehaviour
     public float eyeHeight = 1.6f;
     public LayerMask obstacleMask;
     public LayerMask playerMask;
+    [SerializeField, Min(0f)] private float flashlightDetectionBonus;
+    private TorchLight playerTorch;
 
     [Header("Vision Stability")]
     public float visionPersistence = 0.5f;
@@ -42,6 +50,8 @@ public class AIController : MonoBehaviour
         Agent = GetComponent<NavMeshAgent>();
         aiAnimationController =
             GetComponent<AIAnimationController>();
+        if (flashlightDetectionBonus > 0f && Player != null)
+            playerTorch = Player.GetComponentInChildren<TorchLight>(true);
 
         StateMachine = new StateMachine();
 
@@ -93,7 +103,11 @@ public class AIController : MonoBehaviour
             return Time.time - lastSeenTime < visionPersistence;
         }
 
-        if (distanceToPlayer > viewDistance)
+        float detectionDistance = viewDistance;
+        if (playerTorch != null && playerTorch.IsOn)
+            detectionDistance += flashlightDetectionBonus;
+
+        if (distanceToPlayer > detectionDistance)
         {
             return Time.time - lastSeenTime < visionPersistence;
         }
@@ -102,9 +116,11 @@ public class AIController : MonoBehaviour
             eyePosition,
             directionToPlayer,
             out RaycastHit hit,
-            viewDistance))
+            detectionDistance,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore))
         {
-            if (hit.transform == Player)
+            if (hit.transform == Player || hit.transform.IsChildOf(Player))
             {
                 lastSeenTime = Time.time;
                 return true;
@@ -129,6 +145,8 @@ public class AIController : MonoBehaviour
 
         foreach (Transform hand in handTransforms)
         {
+            if (hand == null) continue;
+
             Collider[] hits =
                 Physics.OverlapSphere(
                     hand.position,

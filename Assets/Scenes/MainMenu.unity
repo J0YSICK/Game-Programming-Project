@@ -2841,6 +2841,7 @@ MonoBehaviour:
   controlsPanel: {fileID: 203801517}
   hudRoot: {fileID: 0}
   gameOverPanel: {fileID: 0}
+  victoryPanel: {fileID: 0}
   gameOverMessage: {fileID: 0}
   disableWhileInMenu: []
 --- !u!1660057539 &9223372036854775807

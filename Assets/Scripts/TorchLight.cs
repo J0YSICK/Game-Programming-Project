@@ -12,6 +12,7 @@ public class TorchLight : MonoBehaviour
     [SerializeField] private float batteryDepletionSpeed = 0.7f;
     [SerializeField] private float maxBattery = 100f;
     private bool on;
+    public bool IsOn => on && battery > 0f;
 
     [Header("UI")]
     [SerializeField] private TMP_Text batteryText;
