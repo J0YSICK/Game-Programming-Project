@@ -14,22 +14,6 @@ public class Item : MonoBehaviour
 
     public void Pickup(Inventory inventory)
 {
-    if (itemType == ItemType.Flashlight)
-    {
-        // Flashlight pickups recharge the torch instead of going into the inventory
-        TorchLight torch = inventory.GetComponentInChildren<TorchLight>(true);
-        if (torch == null)
-        {
-            Debug.LogWarning("No TorchLight found under the player!");
-            return;
-        }
-
-        torch.RechargeFull();
-        HUDManager.Instance?.ShowTip("Flashlight battery recharged.");
-        PlaySoundAndDestroy();
-        return;
-    }
-
     if (inventory.AddItem(itemType, amount))
     {
         PlaySoundAndDestroy();

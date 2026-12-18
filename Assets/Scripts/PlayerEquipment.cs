@@ -12,6 +12,7 @@ public class PlayerEquipment : MonoBehaviour
     private PlayerInteractor interactor;
     private Inventory inventory;
     private OxygenSystem oxygenSystem;
+    private TorchLight torchLight;
     private int slotCount;
     private float lastScrollTime = -1f;
 
@@ -22,6 +23,7 @@ public class PlayerEquipment : MonoBehaviour
         oxygenSystem = GetComponent<OxygenSystem>();
         if (oxygenSystem == null)
             oxygenSystem = GetComponentInChildren<OxygenSystem>(true);
+        torchLight = GetComponentInChildren<TorchLight>(true);
 
         slotCount = Enum.GetNames(typeof(ItemType)).Length;
         Equip(Equipped);
@@ -41,6 +43,7 @@ public class PlayerEquipment : MonoBehaviour
 
         if(keyboard.digit1Key.wasPressedThisFrame){
             Equip(ItemType.Flashlight);
+            UseFlashlightBattery();
         }
         else if(keyboard.digit2Key.wasPressedThisFrame){
             Equip(ItemType.Apple);
@@ -97,6 +100,30 @@ public class PlayerEquipment : MonoBehaviour
 
         oxygenSystem.RefillTank();
         HUDManager.Instance?.ShowTip("Oxygen tank used.");
+    }
+
+    private void UseFlashlightBattery()
+    {
+        if (inventory == null)
+        {
+            Debug.LogError("Player has no Inventory component!");
+            return;
+        }
+
+        if (torchLight == null)
+        {
+            Debug.LogError("Player has no TorchLight component!");
+            return;
+        }
+
+        if (!inventory.UseItem(ItemType.Flashlight))
+        {
+            HUDManager.Instance?.ShowTip("You have no flashlight batteries.");
+            return;
+        }
+
+        torchLight.RechargeFull();
+        HUDManager.Instance?.ShowTip("Flashlight battery recharged.");
     }
 
 }
