@@ -7066,6 +7066,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7537892963819220723, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
   m_PrefabInstance: {fileID: 1666105770}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &934291495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934291473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db3e8063e38437448aad1f5144aca428, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OxygenSystem
+  maxOxygen: 100
+  depletionPerSecond: 0.5
+  sprintDepletionMultiplier: 2
+  delayBeforeGameOver: 0.6
+  gameOverMessage: You ran out of oxygen
 --- !u!4 &951216921 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 111573401608616429, guid: 6a3bae98aef97ab43bf76776001c9293, type: 3}
@@ -10827,6 +10844,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2ccabc4a36b4a1a45a4057a9e88843c3, type: 3}
+--- !u!1001 &1503893445
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1907575869450242376, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_Name
+      value: Tank
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.228
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.469
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.379
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8870109
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.46174863
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -55
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7164492026295611791, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 76cacedcea89b67478c5615123c37e2f, type: 3}
 --- !u!1 &1512025888
 GameObject:
   m_ObjectHideFlags: 0
@@ -11959,6 +12033,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7192293796924372041, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
       insertIndex: -1
       addedObject: {fileID: 934291484}
+    - targetCorrespondingSourceObject: {fileID: 7192293796924372041, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 934291495}
   m_SourcePrefab: {fileID: 100100000, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
 --- !u!4 &1676658006 stripped
 Transform:
@@ -15952,6 +16029,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6905704979582609215, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: m_Type
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6905704979582609215, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 7482667652216324306, guid: a2822cc588e9f8148abee79dec32eb05, type: 3}
     - target: {fileID: 6932279031878746727, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -16035,6 +16120,10 @@ PrefabInstance:
     - target: {fileID: 7695424597617278986, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7730502608407610335, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: smoothSpeed
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7817496586795857051, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
       propertyPath: m_AnchorMax.y
@@ -16222,3 +16311,4 @@ SceneRoots:
   - {fileID: 213480038}
   - {fileID: 696281626}
   - {fileID: 1272486265}
+  - {fileID: 1503893445}

@@ -48,6 +48,7 @@ public class FpsMovement : MonoBehaviour
     private float _regenTimer;
     private bool _exhausted;
     private bool _wantsToRun;
+    public bool IsRunning => _isRunning;
 
     private void Awake(){
         _characterController = GetComponent<CharacterController>();
