@@ -30,27 +30,6 @@ public class Item : MonoBehaviour
         return;
     }
 
-
-    if (itemType == ItemType.OxygenTank)
-    {
-        OxygenSystem oxygen = inventory.GetComponentInParent<OxygenSystem>(true);
-        if (oxygen == null)
-            oxygen = inventory.GetComponentInChildren<OxygenSystem>(true);
-        if (oxygen == null)
-            oxygen = Object.FindFirstObjectByType<OxygenSystem>();
-
-        if (oxygen == null)
-        {
-            Debug.LogWarning("No OxygenSystem found on the player!");
-            return;
-        }
-
-        oxygen.RefillTank();
-        HUDManager.Instance?.ShowTip("Oxygen tank refilled.");
-        PlaySoundAndDestroy();
-        return;
-    }
-
     if (inventory.AddItem(itemType, amount))
     {
         PlaySoundAndDestroy();

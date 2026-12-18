@@ -10,12 +10,19 @@ public class PlayerEquipment : MonoBehaviour
     public event Action<ItemType> EquippedChanged;
 
     private PlayerInteractor interactor;
+    private Inventory inventory;
+    private OxygenSystem oxygenSystem;
     private int slotCount;
     private float lastScrollTime = -1f;
 
     private void Start()
     {
         interactor = GetComponent<PlayerInteractor>();
+        inventory = GetComponent<Inventory>();
+        oxygenSystem = GetComponent<OxygenSystem>();
+        if (oxygenSystem == null)
+            oxygenSystem = GetComponentInChildren<OxygenSystem>(true);
+
         slotCount = Enum.GetNames(typeof(ItemType)).Length;
         Equip(Equipped);
         
@@ -40,6 +47,7 @@ public class PlayerEquipment : MonoBehaviour
         }
         else if(keyboard.digit3Key.wasPressedThisFrame){
             Equip(ItemType.OxygenTank);
+            UseOxygenTank();
         }
         else if(keyboard.digit4Key.wasPressedThisFrame){
             Equip(ItemType.Keycard);
@@ -65,6 +73,33 @@ public class PlayerEquipment : MonoBehaviour
         Equipped = item;
         HUDManager.Instance?.SetEquipped(item);
         EquippedChanged?.Invoke(item);
+    }
+
+    private void UseOxygenTank()
+    {
+        if (inventory == null)
+        {
+            Debug.LogError("Player has no Inventory component!");
+            return;
+        }
+
+        if (inventory.GetCount(ItemType.OxygenTank) <= 0)
+        {
+            HUDManager.Instance?.ShowTip("You have no oxygen tanks.");
+            return;
+        }
+
+        if (oxygenSystem == null)
+        {
+            Debug.LogError("Player has no OxygenSystem component!");
+            return;
+        }
+
+        if (inventory.UseItem(ItemType.OxygenTank))
+        {
+            oxygenSystem.RefillTank();
+            HUDManager.Instance?.ShowTip("Oxygen tank used.");
+        }
     }
 
 }
