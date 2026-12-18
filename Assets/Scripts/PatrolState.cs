@@ -6,7 +6,7 @@ public class PatrolState : IState
 {
     private AIController aiController;
     private int currentWaypointIndex = 0;
-    private bool isWaiting = false;
+    private Coroutine waitRoutine;
 
     public StateType Type => StateType.Patrol;
 
@@ -18,7 +18,7 @@ public class PatrolState : IState
     public void Enter()
     {
         aiController.Agent.isStopped = false;
-        aiController.Agent.speed = 1f;
+        aiController.Agent.speed = aiController.PatrolSpeed;
         MoveToNextWaypoint();
     }
 
@@ -32,23 +32,28 @@ public class PatrolState : IState
             return;
         }
 
-        if (!isWaiting &&
+        if (waitRoutine == null &&
             !aiController.Agent.pathPending &&
             aiController.Agent.remainingDistance <=
                 aiController.Agent.stoppingDistance)
         {
-            aiController.StartCoroutine(WaitAndAnimate());
+            waitRoutine = aiController.StartCoroutine(WaitAndAnimate());
         }
     }
 
     public void Exit()
     {
+        if (waitRoutine != null)
+        {
+            aiController.StopCoroutine(waitRoutine);
+            waitRoutine = null;
+        }
+
         aiController.Agent.isStopped = false;
     }
 
     private IEnumerator WaitAndAnimate()
     {
-        isWaiting = true;
         aiController.Agent.isStopped = true;
 
         // Play patrol point animation
@@ -60,7 +65,7 @@ public class PatrolState : IState
 
         aiController.Agent.isStopped = false;
         MoveToNextWaypoint();
-        isWaiting = false;
+        waitRoutine = null;
     }
 
     private void MoveToNextWaypoint()
