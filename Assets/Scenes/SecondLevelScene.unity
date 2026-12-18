@@ -12037,6 +12037,50 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 934291495}
   m_SourcePrefab: {fileID: 100100000, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
+--- !u!114 &1666105771 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6869970707780662627, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
+  m_PrefabInstance: {fileID: 1666105770}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b280eee406ef1b9448994ed19566d53b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TorchLight
+--- !u!114 &1666105772 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5651448036653032416, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
+  m_PrefabInstance: {fileID: 1666105770}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934291473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3f544efc473c4e13afe7d32c583638e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEquipment
+--- !u!114 &1666105773 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3204428926312563330, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
+  m_PrefabInstance: {fileID: 1666105770}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934291473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87ab727e57f12c649a5580f6fdf608e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
+--- !u!114 &1666105774 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4383034415474103240, guid: a61b004420b97f647bc9b5ee2cc031ee, type: 3}
+  m_PrefabInstance: {fileID: 1666105770}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934291473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9076c1ab9c7dd8145a77be5fb4f6226c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsMovement
 --- !u!4 &1676658006 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1156887796722948874, guid: f984636a8914ae543bcf09ca3510c481, type: 3}
@@ -16164,7 +16208,19 @@ PrefabInstance:
     - target: {fileID: 8361020465105284696, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
       propertyPath: 'disableWhileInMenu.Array.data[0]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1666105774}
+    - target: {fileID: 8361020465105284696, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: 'disableWhileInMenu.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1666105773}
+    - target: {fileID: 8361020465105284696, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: 'disableWhileInMenu.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1666105772}
+    - target: {fileID: 8361020465105284696, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
+      propertyPath: 'disableWhileInMenu.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1666105771}
     - target: {fileID: 8614292668570915677, guid: 037c7dca03e114d91a2c3b9876393b3a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
