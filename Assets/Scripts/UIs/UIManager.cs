@@ -17,6 +17,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject controlsPanel;
     [SerializeField] private GameObject hudRoot; 
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject victoryPanel;
 
     [Header("Game over")]
     [SerializeField] private TMP_Text gameOverMessage;
@@ -40,6 +41,7 @@ public class UIManager : MonoBehaviour
         Show(settingsPanel, false);
         Show(controlsPanel, false);
         Show(gameOverPanel, false);
+        Show(victoryPanel, false);
         Show(mainMenuPanel, true);
     }
 
@@ -150,6 +152,31 @@ public class UIManager : MonoBehaviour
         if (gameOverMessage != null) gameOverMessage.text = message;
         Show(gameOverPanel, true);
         EnterMenuMode(true);
+    }
+
+    // ---------------- Victory ----------------
+
+    public bool ShowVictory()
+    {
+        if (isMainMenu || gameOver) return false;
+
+        if (victoryPanel == null)
+        {
+            return false;
+        }
+
+        // Use the same terminal-state flag as game over to block pause/death afterward.
+        gameOver = true;
+        IsPaused = false;
+        Show(mainMenuPanel, false);
+        Show(pausePanel, false);
+        Show(settingsPanel, false);
+        Show(controlsPanel, false);
+        Show(gameOverPanel, false);
+        Show(hudRoot, false);
+        Show(victoryPanel, true);
+        EnterMenuMode(true);
+        return true;
     }
 
     // ---------------- Helpers ----------------

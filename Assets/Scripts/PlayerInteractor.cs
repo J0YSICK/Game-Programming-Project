@@ -14,6 +14,8 @@ public class PlayerInteractor : MonoBehaviour
     private CodePuzzle currentPuzzle;
     private CodePuzzle activeTerminal;
     private NumberTile currentTile;
+    private FusePickup currentFuse;
+    private BreakerPuzzle currentBreaker;
 
     private static readonly Key[] NumberRow =
     {
@@ -81,6 +83,9 @@ public class PlayerInteractor : MonoBehaviour
         currentClue = null;
         currentPuzzle = null;
         currentTile = null;
+        BreakerPuzzle previousBreaker = currentBreaker;
+        currentFuse = null;
+        currentBreaker = null;
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactRange, interactMask,
@@ -94,14 +99,21 @@ public class PlayerInteractor : MonoBehaviour
             if (currentItem == null && currentDoor == null && currentClue == null)
                 currentPuzzle = hit.collider.GetComponentInParent<CodePuzzle>();
             currentTile = hit.collider.GetComponentInParent<NumberTile>();
+            currentFuse = hit.collider.GetComponentInParent<FusePickup>();
+            currentBreaker = hit.collider.GetComponentInParent<BreakerPuzzle>();
         }
+
+        if (previousBreaker != null && previousBreaker != currentBreaker)
+            previousBreaker.Cancel();
 
         if (activeTerminal != currentPuzzle) activeTerminal = null;
         if (activeTerminal != null) return;
 
         // ShowPrompt/HidePrompt already skip redundant updates,
         // so this also refreshes "Open"/"Close" text when the door state changes.
-        if (currentTile != null) HUDManager.Instance?.ShowPrompt(currentTile.PromptText);
+        if (currentFuse != null) HUDManager.Instance?.ShowPrompt(currentFuse.PromptText);
+        else if (currentBreaker != null) HUDManager.Instance?.ShowPrompt(currentBreaker.PromptText);
+        else if (currentTile != null) HUDManager.Instance?.ShowPrompt(currentTile.PromptText);
         else if (currentItem != null) HUDManager.Instance?.ShowPrompt(currentItem.PromptText);
         else if (currentDoor != null) HUDManager.Instance?.ShowPrompt(currentDoor.PromptText);
         else if (currentClue != null) HUDManager.Instance?.ShowPrompt(currentClue.PromptText);
@@ -111,7 +123,18 @@ public class PlayerInteractor : MonoBehaviour
 
     private void TryInteract()
     {
-        if (currentTile != null)
+        if (currentFuse != null)
+        {
+            if (inventory == null) return;
+            currentFuse.Pickup();
+            HUDManager.Instance?.HidePrompt();
+        }
+        else if (currentBreaker != null)
+        {
+            if (inventory == null) return;
+            currentBreaker.Interact();
+        }
+        else if (currentTile != null)
         {
             currentTile.Pickup(inventory);
             HUDManager.Instance?.HidePrompt();

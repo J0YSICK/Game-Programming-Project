@@ -5362,6 +5362,11 @@ MonoBehaviour:
   puzzleKeycard: {fileID: 2052730001}
   nextSceneName: LastLevelScene
   escapeDelay: 2
+  isFinalLevel: 0
+  entranceBlocker: {fileID: 0}
+  onPowerRestored:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &696281626
 Transform:
   m_ObjectHideFlags: 0
@@ -13823,8 +13828,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
   requiredItem: 3
-  consumeKey: 0
-  lockedMessage: You need the elevator keycard to open this door.
+  consumeKey: 1
+  lockedMessage: You need a key to open this door.
   openSound: {fileID: 8300000, guid: be135224df13fc44d89dab4807173bfc, type: 3}
   volume: 1
 --- !u!4 &2052750007 stripped
