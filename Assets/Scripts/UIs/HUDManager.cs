@@ -48,6 +48,11 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private GameObject promptRoot;
     [SerializeField] private TMP_Text promptText;
 
+    [Header("Dialogue box")]
+    [SerializeField] private GameObject dialogueRoot;
+    [SerializeField] private TMP_Text speakerText;
+    [SerializeField] private TMP_Text dialogueText;
+
     [Header("First-time tips")]
     [SerializeField] private CanvasGroup tipGroup;
     [SerializeField] private TMP_Text tipText;
@@ -82,6 +87,7 @@ public class HUDManager : MonoBehaviour
         Instance = this;
 
         HidePrompt();
+        HideDialogue();
         SetDetection(DetectionState.Hidden);
         SetAlpha(damageFlash, 0f);
         SetEquipped(ItemType.Flashlight);
@@ -176,6 +182,35 @@ public class HUDManager : MonoBehaviour
         if (promptRoot.activeSelf)
         {
             promptRoot.SetActive(false);
+        }
+    }
+
+    // Dialogue box
+    public void ShowDialogue(string speaker, string line)
+    {
+        if (dialogueRoot == null || dialogueText == null) return;
+
+        if (speakerText != null && speakerText.text != speaker)
+        {
+            speakerText.text = speaker;
+        }
+
+        if (dialogueText.text != line)
+        {
+            dialogueText.text = line;
+        }
+
+        if (!dialogueRoot.activeSelf)
+        {
+            dialogueRoot.SetActive(true);
+        }
+    }
+
+    public void HideDialogue()
+    {
+        if (dialogueRoot != null && dialogueRoot.activeSelf)
+        {
+            dialogueRoot.SetActive(false);
         }
     }
 

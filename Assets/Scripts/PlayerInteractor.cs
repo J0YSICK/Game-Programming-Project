@@ -16,6 +16,8 @@ public class PlayerInteractor : MonoBehaviour
     private NumberTile currentTile;
     private FusePickup currentFuse;
     private BreakerPuzzle currentBreaker;
+    private DialogueCharacter currentCharacter;
+    private DialogueCharacter activeDialogue;
 
     private static readonly Key[] NumberRow =
     {
@@ -30,6 +32,7 @@ public class PlayerInteractor : MonoBehaviour
     };
 
     public bool IsEnteringCode => activeTerminal != null;
+    public bool IsInDialogue => activeDialogue != null;
 
     private void Awake()
     {
@@ -47,8 +50,16 @@ public class PlayerInteractor : MonoBehaviour
 
         if (activeTerminal != null)
             HandleCodeEntry(keyboard);
+        else if (activeDialogue != null)
+            HandleDialogue(keyboard);
         else if (keyboard.eKey.wasPressedThisFrame)
             TryInteract();
+    }
+
+    private void HandleDialogue(Keyboard keyboard)
+    {
+        if (keyboard.eKey.wasPressedThisFrame && activeDialogue.Advance())
+            activeDialogue = null;
     }
 
     private void HandleCodeEntry(Keyboard keyboard)
@@ -86,6 +97,7 @@ public class PlayerInteractor : MonoBehaviour
         BreakerPuzzle previousBreaker = currentBreaker;
         currentFuse = null;
         currentBreaker = null;
+        currentCharacter = null;
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactRange, interactMask,
@@ -101,6 +113,7 @@ public class PlayerInteractor : MonoBehaviour
             currentTile = hit.collider.GetComponentInParent<NumberTile>();
             currentFuse = hit.collider.GetComponentInParent<FusePickup>();
             currentBreaker = hit.collider.GetComponentInParent<BreakerPuzzle>();
+            currentCharacter = hit.collider.GetComponentInParent<DialogueCharacter>();
         }
 
         if (previousBreaker != null && previousBreaker != currentBreaker)
@@ -108,6 +121,18 @@ public class PlayerInteractor : MonoBehaviour
 
         if (activeTerminal != currentPuzzle) activeTerminal = null;
         if (activeTerminal != null) return;
+
+        // Walking out of reach or looking away ends the conversation.
+        if (activeDialogue != currentCharacter)
+        {
+            activeDialogue?.EndDialogue();
+            activeDialogue = null;
+        }
+        if (activeDialogue != null)
+        {
+            HUDManager.Instance?.HidePrompt();
+            return;
+        }
 
         // ShowPrompt/HidePrompt already skip redundant updates,
         // so this also refreshes "Open"/"Close" text when the door state changes.
@@ -118,6 +143,7 @@ public class PlayerInteractor : MonoBehaviour
         else if (currentDoor != null) HUDManager.Instance?.ShowPrompt(currentDoor.PromptText);
         else if (currentClue != null) HUDManager.Instance?.ShowPrompt(currentClue.PromptText);
         else if (currentPuzzle != null)HUDManager.Instance?.ShowPrompt(currentPuzzle.Text);
+        else if (currentCharacter != null) HUDManager.Instance?.ShowPrompt(currentCharacter.PromptText);
         else                          HUDManager.Instance?.HidePrompt();
     }
 
@@ -163,6 +189,14 @@ public class PlayerInteractor : MonoBehaviour
                 return;
             }
             if (currentPuzzle.BeginEntry(inventory)) activeTerminal = currentPuzzle;
+        }
+        else if (currentCharacter != null)
+        {
+            if (currentCharacter.BeginDialogue())
+            {
+                activeDialogue = currentCharacter;
+                HUDManager.Instance?.HidePrompt();
+            }
         }
     }
 }
