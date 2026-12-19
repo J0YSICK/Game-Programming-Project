@@ -18,6 +18,10 @@ public class TorchLight : MonoBehaviour
     [SerializeField] private TMP_Text batteryText;
     [SerializeField] private MeterBar batteryMeter;
     [SerializeField] private Image batteryBar; // fallback
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip pickupSound;
+    [SerializeField, Range(0f, 1f)] private float pickupVolume = 1f;
     //private float maxBarWidth;
 
     /*void Start(){
@@ -40,6 +44,7 @@ public class TorchLight : MonoBehaviour
         // only allow flashlight to turn on when battery is still alive
         if (battery > 0f){
             on = !on;
+            AudioSource.PlayClipAtPoint(pickupSound, transform.position, pickupVolume);
         } else {
             on = false;
         }

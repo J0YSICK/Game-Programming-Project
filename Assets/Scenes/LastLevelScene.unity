@@ -6842,6 +6842,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8432000848728281244}
     - target: {fileID: 3846465427464297280, guid: b591488247112114087dbf527f99b10a, type: 3}
+      propertyPath: pickupSound
+      value: 
+      objectReference: {fileID: 8300000, guid: e5dc93b012bf09f448217bc1e41d016c, type: 3}
+    - target: {fileID: 3846465427464297280, guid: b591488247112114087dbf527f99b10a, type: 3}
       propertyPath: batteryMeter
       value: 
       objectReference: {fileID: 8432000848728281243}
